@@ -39,17 +39,22 @@ def speak(text, output_file="response.wav"):
     sd.wait()
 
 # Main loop
-while True:
-    input("\nPress Enter to talk (or Ctrl+C to quit)...")
-    record_audio()
-    user_text = transcribe()
-    print(f"You said: {user_text}")
+try:
+    while True:
+        input("\nPress Enter to talk (or Ctrl+C to quit)...")
+        record_audio()
+        user_text = transcribe()
+        print(f"You said: {user_text}")
 
-    if not user_text:
-        print("Didn't catch that, try again.")
-        continue
+        if not user_text:
+            print("Didn't catch that, try again.")
+            continue
 
-    reply = ask_ollama(user_text)
-    print(f"Assistant: {reply}")
+        reply = ask_ollama(user_text)
+        print(f"Assistant: {reply}")
 
-    speak(reply)
+        speak(reply)
+
+except (KeyboardInterrupt, EOFError):
+    sd.stop()  # cut off any audio that's still playing
+    print("\n\nGoodbye! ")

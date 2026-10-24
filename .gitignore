@@ -1,8 +1,6 @@
 *.onnx
 *.onnx.json
-__pycache__/
 *.wav
+__pycache__/
 .cache/
-en_US-lessac-medium.onnx
-test.txt
-en_US-lessac-medium.onnx.jsonvenv/
+venv/
