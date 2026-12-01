@@ -4,16 +4,22 @@ import subprocess
 import ollama
 from faster_whisper import WhisperModel
 
+# Terminal colors
+BLUE = "\033[94m"
+GREEN = "\033[92m"
+GREY = "\033[90m"
+RESET = "\033[0m"
+
 # Load STT model once (slow to load, fast to reuse)
-print("Loading whisper model stay patient, ⌛⌛⌛...")
+print(f"{GREY}Loading whisper model stay patient, ⌛⌛⌛...{RESET}")
 stt_model = WhisperModel("base", device="cpu", compute_type="int8")
 
 def record_audio(filename="input.wav", duration=5, samplerate=16000):
-    print(f"Recording for {duration} seconds... speak now .")
+    print(f"{GREY}Recording for {duration} seconds... speak now .{RESET}")
     audio = sd.rec(int(duration * samplerate), samplerate=samplerate, channels=1)
     sd.wait()
     sf.write(filename, audio, samplerate)
-    print("Recording saved succesfully.")
+    print(f"{GREY}Recording saved succesfully.{RESET}")
 
 def transcribe(filename="input.wav"):
     segments, _ = stt_model.transcribe(filename)
@@ -41,20 +47,20 @@ def speak(text, output_file="response.wav"):
 # Main loop
 try:
     while True:
-        input("\nPress Enter to talk (or Ctrl+C to quit)...")
+        input(f"\n{GREY}Press Enter to talk (or Ctrl+C to quit)...{RESET}")
         record_audio()
         user_text = transcribe()
-        print(f"You said: {user_text}")
+        print(f"{BLUE}You said: {user_text}{RESET}")
 
         if not user_text:
-            print("Didn't catch that, try again.")
+            print(f"{GREY}Didn't catch that, try again.{RESET}")
             continue
 
         reply = ask_ollama(user_text)
-        print(f"Assistant: {reply}")
+        print(f"{GREEN}Assistant: {reply}{RESET}")
 
         speak(reply)
 
 except (KeyboardInterrupt, EOFError):
     sd.stop()  # cut off any audio that's still playing
-    print("\n\nGoodbye! ")
+    print(f"\n\n{GREEN}Goodbye! 👋{RESET}")
