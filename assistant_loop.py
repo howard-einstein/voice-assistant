@@ -14,7 +14,7 @@ print(f"{GREY}A moment please...{RESET}")
 stt_model = WhisperModel("base", device="cpu", compute_type="int8")
 
 def record_audio(filename="input.wav", duration=5, samplerate=16000):
-    print(f"{GREY}Recording for {duration} seconds... speak now .{RESET}")
+    print(f"{GREY}Recording for {duration} seconds...do speak now .{RESET}")
     audio = sd.rec(int(duration * samplerate), samplerate=samplerate, channels=1)
     sd.wait()
     sf.write(filename, audio, samplerate)
@@ -46,7 +46,7 @@ def speak(text, output_file="response.wav"):
 # Main loop
 try:
     while True:
-        input(f"\n{GREY}Press Enter to talk (or Ctrl+C to quit)...{RESET}")
+        input(f"\n{GREY}A very good day to you, good sir! Pray, how may I be of service?Press Enter to talk (or Ctrl+C to quit)...{RESET}")
         record_audio()
         user_text = transcribe()
         print(f"{BLUE}You said: {user_text}{RESET}")
