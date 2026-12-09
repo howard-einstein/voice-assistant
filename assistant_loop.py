@@ -62,4 +62,4 @@ try:
 
 except (KeyboardInterrupt, EOFError):
     sd.stop()  
-    print(f"\n\n{GREEN}{RESET}")
+    print(f"\n\n{GREEN}May the odds be ever in thou favour, and the context window ever in thine favour likewise, arigato{RESET}")
