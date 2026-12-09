@@ -4,14 +4,13 @@ import subprocess
 import ollama
 from faster_whisper import WhisperModel
 
-# Terminal colors
 BLUE = "\033[94m"
 GREEN = "\033[92m"
 GREY = "\033[90m"
 RESET = "\033[0m"
 
 # Load STT model once (slow to load, fast to reuse)
-print(f"{GREY}Loading whisper model stay patient, ⌛⌛⌛...{RESET}")
+print(f"{GREY}Loading whisper model stay patient ...{RESET}")
 stt_model = WhisperModel("base", device="cpu", compute_type="int8")
 
 def record_audio(filename="input.wav", duration=5, samplerate=16000):
@@ -62,5 +61,5 @@ try:
         speak(reply)
 
 except (KeyboardInterrupt, EOFError):
-    sd.stop()  # cut off any audio that's still playing
-    print(f"\n\n{GREEN}Goodbye! 👋{RESET}")
+    sd.stop()  
+    print(f"\n\n{GREEN}{RESET}")
